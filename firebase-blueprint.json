@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player progression, currency, unlocked items, VIP status, and upgrades.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "coins": {
+          "type": "integer"
+        },
+        "highScore": {
+          "type": "integer"
+        },
+        "totalRuns": {
+          "type": "integer"
+        },
+        "selectedCharacter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "selectedOutfit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "selectedShoes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unlockedCharacters": {
+          "type": "array",
+          "description": "List of unlocked character IDs (max 20)."
+        },
+        "unlockedOutfits": {
+          "type": "array",
+          "description": "List of unlocked outfit IDs (max 30)."
+        },
+        "unlockedShoes": {
+          "type": "array",
+          "description": "List of unlocked shoe IDs (max 20)."
+        },
+        "isVip": {
+          "type": "boolean"
+        },
+        "powerUpLevels": {
+          "type": "object",
+          "description": "Map of power-up upgrade levels (1-5)."
+        },
+        "dailyClaimDay": {
+          "type": "integer"
+        },
+        "lastDailyClaim": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "coins",
+        "highScore",
+        "totalRuns",
+        "selectedCharacter",
+        "selectedOutfit",
+        "selectedShoes",
+        "unlockedCharacters",
+        "unlockedOutfits",
+        "unlockedShoes",
+        "isVip",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public high-score entry for the Jeddah Run 3D global leaderboard (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "coinsCollected": {
+          "type": "integer"
+        },
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isVip": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "countryCode",
+        "score",
+        "coinsCollected",
+        "characterId",
+        "isVip",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Owner-only player profile storing coins, unlocks, upgrades, and sync state."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public global leaderboard entry keyed by verified user ID."
+    }
+  }
+}

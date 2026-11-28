@@ -1,0 +1,6 @@
+{
+  "name": "Jeddah Run 3D",
+  "description": "3D endless runner adventure through Jeddah Corniche, King Fahd's Fountain, Al-Balad, and Jeddah Tower.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
